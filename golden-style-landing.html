@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOLDEN STYLE — Wear Your Attitude</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #F0D080;
+  --gold-dark: #8B6914;
+  --black: #0A0A0A;
+  --black-soft: #111111;
+  --black-card: #161616;
+  --black-border: #2a2a2a;
+  --white: #FFFFFF;
+  --white-muted: #E8E8E8;
+  --gray: #888888;
+  --gray-light: #CCCCCC;
+  --success: #2ECC71;
+  --danger: #E74C3C;
+  --edit-color: #C9A84C;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;line-height:1.6}
+
+/* EDIT TOOLBAR */
+#edit-toolbar{position:fixed;top:0;left:0;right:0;z-index:9999;background:rgba(10,10,10,0.97);border-bottom:1px solid var(--gold);padding:0.5rem 1.5rem;display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;transform:translateY(-100%);transition:transform 0.3s ease}
+#edit-toolbar.active{transform:translateY(0)}
+#edit-toolbar .tb-logo{font-family:'Bebas Neue',sans-serif;color:var(--gold);font-size:1.1rem;letter-spacing:2px;margin-right:0.5rem}
+.tb-btn{background:transparent;border:1px solid var(--black-border);color:var(--white-muted);padding:0.3rem 0.75rem;border-radius:4px;cursor:pointer;font-size:0.75rem;font-family:'Inter',sans-serif;transition:all 0.2s;white-space:nowrap}
+.tb-btn:hover{border-color:var(--gold);color:var(--gold)}
+.tb-btn.primary{background:var(--gold);color:var(--black);border-color:var(--gold);font-weight:600}
+.tb-btn.primary:hover{background:var(--gold-light)}
+.tb-sep{width:1px;height:24px;background:var(--black-border);margin:0 0.25rem}
+#edit-toggle{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9998;background:var(--gold);color:var(--black);border:none;width:52px;height:52px;border-radius:50%;cursor:pointer;font-size:1.25rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(201,168,76,0.4);transition:all 0.2s}
+#edit-toggle:hover{background:var(--gold-light);transform:scale(1.08)}
+#edit-mode-indicator{position:fixed;bottom:5rem;right:1.5rem;z-index:9998;background:var(--gold);color:var(--black);padding:0.3rem 0.8rem;border-radius:20px;font-size:0.7rem;font-weight:700;display:none;letter-spacing:1px}
+#edit-mode-indicator.active{display:block}
+[contenteditable="true"]{outline:2px dashed var(--gold)!important;outline-offset:3px;cursor:text;border-radius:2px}
+.img-wrap{position:relative;display:inline-block}
+.img-wrap:hover .img-overlay{opacity:1}
+.img-overlay{position:absolute;inset:0;background:rgba(201,168,76,0.7);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s;cursor:pointer;border-radius:inherit}
+.img-overlay span{background:var(--black);color:var(--gold);padding:0.4rem 0.9rem;border-radius:4px;font-size:0.75rem;font-weight:600;letter-spacing:1px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;transition:background 0.3s,padding 0.3s}
+nav.scrolled{background:rgba(10,10,10,0.97);padding:0.65rem 2rem;border-bottom:1px solid var(--black-border)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:4px;color:var(--gold);text-decoration:none}
+.nav-logo span{color:var(--white)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--white-muted);text-decoration:none;font-size:0.8rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-actions{display:flex;align-items:center;gap:1rem}
+.nav-cart-btn{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:0.45rem 1.1rem;border-radius:3px;cursor:pointer;font-size:0.75rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;transition:all 0.2s;position:relative}
+.nav-cart-btn:hover{background:var(--gold);color:var(--black)}
+.cart-count{position:absolute;top:-7px;right:-7px;background:var(--danger);color:#fff;border-radius:50%;width:18px;height:18px;font-size:0.6rem;display:flex;align-items:center;justify-content:center;font-weight:700}
+.hamburger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--white);transition:all 0.3s}
+@media(max-width:768px){
+  .nav-links{display:none}.nav-links.open{display:flex;flex-direction:column;position:fixed;top:60px;left:0;right:0;background:var(--black-soft);padding:1.5rem 2rem;gap:1.2rem;border-bottom:1px solid var(--black-border)}
+  .hamburger{display:flex}
+}
+
+/* HERO */
+#hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80');filter:brightness(0.35)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,10,10,0.8) 0%,rgba(201,168,76,0.08) 100%)}
+.hero-content{position:relative;z-index:1;text-align:center;max-width:900px;padding:2rem}
+.hero-eyebrow{font-size:0.7rem;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;font-weight:600}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,10vw,9rem);line-height:0.9;letter-spacing:2px;margin-bottom:1rem}
+.hero-title .line1{display:block;color:var(--white)}
+.hero-title .line2{display:block;color:var(--gold);-webkit-text-stroke:1px var(--gold-dark)}
+.hero-sub{font-size:1rem;color:var(--white-muted);max-width:500px;margin:0 auto 2.5rem;font-weight:300;letter-spacing:0.5px}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-gold{background:var(--gold);color:var(--black);padding:0.85rem 2.2rem;border:none;border-radius:3px;font-size:0.8rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all 0.2s;display:inline-block}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--white);padding:0.85rem 2.2rem;border:1px solid rgba(255,255,255,0.3);border-radius:3px;font-size:0.8rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all 0.2s;display:inline-block}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-stats{position:absolute;bottom:3rem;left:0;right:0;display:flex;justify-content:center;gap:4rem;z-index:1}
+.hero-stat{text-align:center}
+.hero-stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--gold);line-height:1}
+.hero-stat-label{font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gray)}
+.scroll-hint{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:1;display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:var(--gray);font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* TICKER */
+.ticker{background:var(--gold);overflow:hidden;padding:0.6rem 0;white-space:nowrap}
+.ticker-inner{display:inline-block;animation:ticker 20s linear infinite}
+.ticker-inner span{font-family:'Bebas Neue',sans-serif;font-size:0.95rem;letter-spacing:4px;color:var(--black);padding:0 2.5rem}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SALE BANNER */
+#sale-banner{background:var(--black-soft);border-top:1px solid var(--black-border);border-bottom:1px solid var(--black-border);padding:1.2rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.sale-text{font-size:0.85rem;color:var(--white-muted)}
+.sale-text strong{color:var(--gold)}
+.sale-badge{background:var(--gold);color:var(--black);padding:0.3rem 1rem;border-radius:3px;font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+
+/* SECTIONS */
+section{padding:6rem 2rem}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-eyebrow{font-size:0.65rem;letter-spacing:6px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:0.75rem}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);line-height:1;color:var(--white);margin-bottom:1rem}
+.section-title em{color:var(--gold);font-style:normal}
+.section-sub{color:var(--gray);max-width:550px;font-size:0.9rem;line-height:1.7}
+.gold-line{width:60px;height:3px;background:var(--gold);margin:1.5rem 0}
+
+/* VENTAS ERP */
+#sales-bar{background:var(--black-card);border:1px solid var(--black-border);border-radius:8px;padding:1.2rem 1.5rem;display:flex;align-items:center;gap:2rem;margin-bottom:3rem;flex-wrap:wrap}
+.sales-live{display:flex;align-items:center;gap:0.5rem}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--success);box-shadow:0 0 6px var(--success);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.sales-label{font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gray)}
+.sales-num{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--gold);line-height:1}
+.sales-note{font-size:0.7rem;color:var(--gray);margin-top:0.15rem}
+.sales-sep{width:1px;height:40px;background:var(--black-border)}
+
+/* PRODUCTS */
+#productos{background:var(--black-soft)}
+.products-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:3rem;flex-wrap:wrap;gap:1rem}
+.products-filters{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.filter-btn{background:transparent;border:1px solid var(--black-border);color:var(--gray);padding:0.4rem 1rem;border-radius:3px;font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif}
+.filter-btn.active,.filter-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.08)}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem}
+.product-card{background:var(--black-card);border:1px solid var(--black-border);border-radius:8px;overflow:hidden;transition:all 0.3s;cursor:pointer;position:relative}
+.product-card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 12px 40px rgba(201,168,76,0.15)}
+.product-img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#1a1a1a}
+.product-badge{position:absolute;top:0.75rem;left:0.75rem;background:var(--gold);color:var(--black);font-size:0.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:0.25rem 0.6rem;border-radius:3px}
+.product-badge.sale{background:var(--danger);color:#fff}
+.product-wish{position:absolute;top:0.75rem;right:0.75rem;background:rgba(10,10,10,0.7);border:1px solid var(--black-border);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;font-size:0.9rem}
+.product-wish:hover,.product-wish.active{border-color:var(--gold);color:var(--gold)}
+.product-info{padding:1rem}
+.product-cat{font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem}
+.product-name{font-weight:600;font-size:0.9rem;margin-bottom:0.25rem;color:var(--white)}
+.product-colors{display:flex;gap:0.35rem;margin:0.5rem 0}
+.color-dot{width:14px;height:14px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:border-color 0.2s}
+.color-dot:hover,.color-dot.active{border-color:var(--gold)}
+.product-sizes{display:flex;gap:0.35rem;margin-bottom:0.75rem;flex-wrap:wrap}
+.size-tag{background:var(--black-soft);border:1px solid var(--black-border);color:var(--gray);font-size:0.6rem;letter-spacing:1px;text-transform:uppercase;padding:0.2rem 0.5rem;border-radius:3px;cursor:pointer;transition:all 0.2s}
+.size-tag:hover,.size-tag.active{border-color:var(--gold);color:var(--gold)}
+.product-pricing{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem}
+.product-price{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold)}
+.product-old-price{font-size:0.8rem;color:var(--gray);text-decoration:line-through}
+.product-discount{background:rgba(231,76,60,0.15);color:var(--danger);font-size:0.65rem;font-weight:700;padding:0.15rem 0.4rem;border-radius:3px}
+.product-add{width:100%;background:var(--black-soft);border:1px solid var(--black-border);color:var(--white);padding:0.6rem;border-radius:3px;font-size:0.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif}
+.product-add:hover{background:var(--gold);color:var(--black);border-color:var(--gold)}
+.product-stock-low{font-size:0.62rem;color:var(--danger);letter-spacing:1px;text-transform:uppercase;margin-bottom:0.4rem}
+
+/* ABOUT */
+#about{background:var(--black)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;gap:3rem}}
+.about-img-stack{position:relative;height:500px}
+.about-img-main{width:78%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;position:absolute;top:0;left:0;background:#1a1a1a}
+.about-img-accent{width:55%;aspect-ratio:1;object-fit:cover;border-radius:8px;position:absolute;bottom:0;right:0;border:4px solid var(--black);background:#1a1a1a}
+.about-year-badge{position:absolute;top:1.5rem;right:0;background:var(--gold);color:var(--black);padding:1rem 1.25rem;border-radius:8px;text-align:center}
+.about-year-badge .year{font-family:'Bebas Neue',sans-serif;font-size:2rem;line-height:1;display:block}
+.about-year-badge .label{font-size:0.55rem;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+.about-values{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.value-item{background:var(--black-card);border:1px solid var(--black-border);border-radius:6px;padding:1rem}
+.value-icon{font-size:1.25rem;margin-bottom:0.5rem}
+.value-title{font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:0.25rem}
+.value-text{font-size:0.78rem;color:var(--gray);line-height:1.5}
+
+/* GALLERY SPACES */
+#spaces{background:var(--black-soft)}
+.spaces-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem;margin-top:3rem}
+.space-item{border-radius:8px;overflow:hidden;position:relative;background:#1a1a1a}
+.space-item:nth-child(1){grid-column:span 7;grid-row:span 2}
+.space-item:nth-child(2){grid-column:span 5}
+.space-item:nth-child(3){grid-column:span 5}
+.space-item:nth-child(4){grid-column:span 4}
+.space-item:nth-child(5){grid-column:span 4}
+.space-item:nth-child(6){grid-column:span 4}
+@media(max-width:768px){
+  .spaces-grid{grid-template-columns:1fr 1fr}
+  .space-item:nth-child(n){grid-column:span 1;grid-row:span 1}
+  .space-item:nth-child(1){grid-column:span 2}
+}
+.space-img{width:100%;height:100%;min-height:200px;object-fit:cover;display:block;transition:transform 0.5s}
+.space-item:hover .space-img{transform:scale(1.05)}
+.space-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(10,10,10,0.9));padding:1.5rem 1rem 0.75rem;font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--white-muted)}
+
+/* TESTIMONIALS */
+#testimonios{background:var(--black)}
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;margin-top:3rem}
+.testimonial-card{background:var(--black-card);border:1px solid var(--black-border);border-radius:8px;padding:1.75rem}
+.stars{color:var(--gold);font-size:0.8rem;letter-spacing:2px;margin-bottom:1rem}
+.testimonial-text{font-size:0.85rem;color:var(--white-muted);line-height:1.7;margin-bottom:1.5rem;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:0.75rem}
+.author-avatar{width:40px;height:40px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--black);flex-shrink:0}
+.author-name{font-size:0.82rem;font-weight:600}
+.author-role{font-size:0.7rem;color:var(--gray)}
+
+/* CONTACT */
+#contacto{background:var(--black-soft)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:4rem;align-items:start}
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr}}
+.contact-info-item{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.75rem}
+.contact-icon{width:40px;height:40px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.contact-info-label{font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:0.2rem;font-weight:600}
+.contact-info-value{font-size:0.85rem;color:var(--white-muted)}
+.contact-social{display:flex;gap:0.75rem;margin-top:2rem}
+.social-btn{width:40px;height:40px;background:var(--black-card);border:1px solid var(--black-border);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;font-size:0.9rem;text-decoration:none;color:var(--gray)}
+.social-btn:hover{border-color:var(--gold);color:var(--gold)}
+.contact-form{background:var(--black-card);border:1px solid var(--black-border);border-radius:8px;padding:2rem}
+.form-group{margin-bottom:1.25rem}
+.form-label{font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray);display:block;margin-bottom:0.4rem;font-weight:600}
+.form-input{width:100%;background:var(--black-soft);border:1px solid var(--black-border);border-radius:4px;padding:0.7rem 1rem;color:var(--white);font-family:'Inter',sans-serif;font-size:0.85rem;outline:none;transition:border-color 0.2s}
+.form-input:focus{border-color:var(--gold)}
+.form-input::placeholder{color:var(--gray)}
+textarea.form-input{resize:vertical;min-height:100px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:480px){.form-row{grid-template-columns:1fr}}
+
+/* FAQ */
+#faq{background:var(--black)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem}
+@media(max-width:768px){.faq-grid{grid-template-columns:1fr}}
+.faq-item{background:var(--black-card);border:1px solid var(--black-border);border-radius:8px;padding:1.5rem;cursor:pointer;transition:border-color 0.2s}
+.faq-item.open,.faq-item:hover{border-color:var(--gold)}
+.faq-q{font-size:0.85rem;font-weight:600;color:var(--white);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-arrow{color:var(--gold);font-size:0.75rem;transition:transform 0.2s;flex-shrink:0}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-a{font-size:0.8rem;color:var(--gray);line-height:1.7;margin-top:0.85rem;display:none}
+.faq-item.open .faq-a{display:block}
+
+/* CTA */
+#cta{padding:8rem 2rem;background:var(--black-soft);text-align:center;position:relative;overflow:hidden}
+#cta::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(ellipse,rgba(201,168,76,0.06) 0%,transparent 70%);border-radius:50%}
+.cta-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,6rem);color:var(--white);line-height:0.95;margin-bottom:1.5rem}
+.cta-title em{color:var(--gold);font-style:normal;-webkit-text-stroke:1px var(--gold-dark)}
+.cta-sub{color:var(--gray);font-size:0.9rem;max-width:500px;margin:0 auto 2.5rem}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* WHATSAPP */
+#wa-float{position:fixed;bottom:1.5rem;left:1.5rem;z-index:9997;background:#25D366;color:#fff;border:none;width:52px;height:52px;border-radius:50%;cursor:pointer;font-size:1.4rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.4);transition:all 0.2s}
+#wa-float:hover{transform:scale(1.08);background:#20B85A}
+
+/* CART */
+#cart-drawer{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100%;background:var(--black-soft);border-left:1px solid var(--black-border);z-index:9990;transform:translateX(100%);transition:transform 0.35s ease;display:flex;flex-direction:column}
+#cart-drawer.open{transform:translateX(0)}
+.cart-header{padding:1.5rem;border-bottom:1px solid var(--black-border);display:flex;align-items:center;justify-content:space-between}
+.cart-header h3{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:3px;color:var(--gold)}
+.cart-close{background:none;border:none;color:var(--gray);font-size:1.25rem;cursor:pointer;padding:4px}
+.cart-close:hover{color:var(--white)}
+.cart-items{flex:1;overflow-y:auto;padding:1rem 1.5rem}
+.cart-item{display:flex;gap:0.75rem;padding:0.85rem 0;border-bottom:1px solid var(--black-border)}
+.cart-item-img{width:64px;height:80px;object-fit:cover;border-radius:4px;background:#1a1a1a;flex-shrink:0}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:0.82rem;font-weight:600;margin-bottom:0.2rem}
+.cart-item-sub{font-size:0.7rem;color:var(--gray)}
+.cart-item-price{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--gold)}
+.cart-item-qty{display:flex;align-items:center;gap:0.5rem;margin-top:0.5rem}
+.qty-btn{background:var(--black-card);border:1px solid var(--black-border);color:var(--white);width:24px;height:24px;border-radius:3px;cursor:pointer;font-size:0.75rem;transition:all 0.2s}
+.qty-btn:hover{border-color:var(--gold);color:var(--gold)}
+.qty-num{font-size:0.8rem;min-width:20px;text-align:center}
+.cart-remove{background:none;border:none;color:var(--gray);cursor:pointer;font-size:0.75rem;margin-left:auto}
+.cart-remove:hover{color:var(--danger)}
+.cart-footer{padding:1.5rem;border-top:1px solid var(--black-border)}
+.cart-total-row{display:flex;justify-content:space-between;margin-bottom:0.5rem;font-size:0.82rem}
+.cart-total-row.final{font-size:1rem;font-weight:700;color:var(--gold);margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--black-border)}
+.cart-actions{display:flex;flex-direction:column;gap:0.75rem;margin-top:1.25rem}
+.cart-empty{text-align:center;padding:3rem 1rem;color:var(--gray)}
+.cart-empty-icon{font-size:2.5rem;margin-bottom:0.75rem;opacity:0.4}
+.cart-empty p{font-size:0.82rem}
+.cart-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9989;display:none}
+.cart-backdrop.open{display:block}
+
+/* IMG MODAL */
+.img-modal{position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:10000;display:flex;align-items:center;justify-content:center;display:none}
+.img-modal.open{display:flex}
+.img-modal-content{background:var(--black-card);border:1px solid var(--black-border);border-radius:10px;padding:2rem;max-width:500px;width:90%;text-align:center}
+.img-modal-title{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--gold);letter-spacing:3px;margin-bottom:1rem}
+.img-modal-drop{border:2px dashed var(--black-border);border-radius:8px;padding:2.5rem;margin-bottom:1rem;cursor:pointer;transition:border-color 0.2s}
+.img-modal-drop:hover{border-color:var(--gold)}
+.img-modal-drop p{color:var(--gray);font-size:0.8rem}
+.img-modal-url{margin:0.75rem 0}
+.img-modal-url input{width:100%;background:var(--black-soft);border:1px solid var(--black-border);border-radius:4px;padding:0.6rem 1rem;color:var(--white);font-size:0.8rem;outline:none}
+.img-modal-url input:focus{border-color:var(--gold)}
+.img-modal-btns{display:flex;gap:0.75rem;justify-content:center;margin-top:1rem}
+.modal-btn{padding:0.6rem 1.5rem;border-radius:3px;font-size:0.75rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s}
+.modal-btn.cancel{background:transparent;border:1px solid var(--black-border);color:var(--gray)}
+.modal-btn.apply{background:var(--gold);border:1px solid var(--gold);color:var(--black)}
+.modal-btn:hover{opacity:0.85}
+
+/* FOOTER */
+footer{background:var(--black-card);border-top:1px solid var(--black-border);padding:4rem 2rem 2rem}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr;gap:2rem}}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+.footer-brand .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:4px;color:var(--gold);display:block;margin-bottom:0.75rem}
+.footer-brand p{font-size:0.8rem;color:var(--gray);line-height:1.6;max-width:260px}
+.footer-col h4{font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:1rem}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:0.5rem}
+.footer-col a{color:var(--gray);text-decoration:none;font-size:0.8rem;transition:color 0.2s}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding-top:2rem;border-top:1px solid var(--black-border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-copy{font-size:0.72rem;color:var(--gray)}
+.footer-copy span{color:var(--gold)}
+.footer-erp-link{font-size:0.7rem;color:var(--gray);text-decoration:none;letter-spacing:1px;transition:color 0.2s}
+.footer-erp-link:hover{color:var(--gold)}
+
+/* NOTIFY */
+.notify{position:fixed;top:1.5rem;right:1.5rem;z-index:99999;background:var(--black-card);border:1px solid var(--gold);border-radius:6px;padding:0.85rem 1.25rem;font-size:0.8rem;color:var(--white);max-width:320px;transform:translateY(-20px);opacity:0;transition:all 0.3s;pointer-events:none}
+.notify.show{transform:translateY(0);opacity:1}
+.notify.success{border-color:var(--success)}
+.notify.error{border-color:var(--danger)}
+.notify-icon{margin-right:0.5rem}
+
+/* PRODUCT MODAL */
+.prod-modal{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:9995;display:none;align-items:center;justify-content:center;padding:1rem}
+.prod-modal.open{display:flex}
+.prod-modal-card{background:var(--black-card);border:1px solid var(--black-border);border-radius:10px;max-width:700px;width:100%;max-height:90vh;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:600px){.prod-modal-card{grid-template-columns:1fr}}
+.prod-modal-img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#1a1a1a;border-radius:10px 0 0 10px}
+@media(max-width:600px){.prod-modal-img{border-radius:10px 10px 0 0;aspect-ratio:4/3}}
+.prod-modal-info{padding:2rem}
+.prod-modal-cat{font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:0.35rem}
+.prod-modal-name{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;line-height:1.1;margin-bottom:0.75rem}
+.prod-modal-desc{font-size:0.8rem;color:var(--gray);line-height:1.6;margin-bottom:1.25rem}
+.prod-modal-price{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);margin-bottom:1.25rem}
+.prod-modal-close{position:sticky;top:0;float:right;background:var(--black-soft);border:1px solid var(--black-border);color:var(--gray);width:28px;height:28px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.75rem;margin-bottom:0.5rem}
+.prod-modal-close:hover{color:var(--white)}
+
+/* ERPADMIN */
+.erp-btn{position:fixed;bottom:5.5rem;left:1.5rem;z-index:9997;background:var(--black-card);border:1px solid var(--black-border);color:var(--gray);width:52px;height:52px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.erp-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ADD PRODUCT FORM */
+.add-prod-modal{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:9996;display:none;align-items:center;justify-content:center;padding:1rem}
+.add-prod-modal.open{display:flex}
+.add-prod-card{background:var(--black-card);border:1px solid var(--black-border);border-radius:10px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;padding:2rem}
+.add-prod-title{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:3px;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between}
+.close-modal{background:none;border:none;color:var(--gray);font-size:1.1rem;cursor:pointer}
+.close-modal:hover{color:var(--white)}
+</style>
+</head>
+<body>
+
+<!-- EDIT TOOLBAR -->
+<div id="edit-toolbar">
+  <span class="tb-logo">GS EDITOR</span>
+  <div class="tb-sep"></div>
+  <button class="tb-btn" onclick="execCmd('bold')"><b>B</b></button>
+  <button class="tb-btn" onclick="execCmd('italic')"><i>I</i></button>
+  <div class="tb-sep"></div>
+  <button class="tb-btn" onclick="openAddProduct()">+ Producto</button>
+  <button class="tb-btn" onclick="addTestimonial()">+ Testimonio</button>
+  <button class="tb-btn" onclick="addFaq()">+ FAQ</button>
+  <div class="tb-sep"></div>
+  <button class="tb-btn" onclick="exportHTML()">⬇ HTML</button>
+  <button class="tb-btn" onclick="exportProducts()">📊 Excel</button>
+  <div class="tb-sep"></div>
+  <button class="tb-btn primary" onclick="saveAll()">💾 Guardar</button>
+</div>
+<div id="edit-mode-indicator">✏ MODO EDICIÓN</div>
+
+<!-- EDIT TOGGLE -->
+<button id="edit-toggle" onclick="toggleEdit()" title="Modo Edición">✏</button>
+
+<!-- WHATSAPP FLOAT -->
+<button id="wa-float" onclick="openWhatsApp()" title="WhatsApp">💬</button>
+
+<!-- ERP QUICK LINK -->
+<button class="erp-btn" onclick="window.open('https://pieroflores620-hub.github.io/flores/','_blank')" title="ERP Golden Style">⚙</button>
+
+<!-- CART BACKDROP -->
+<div class="cart-backdrop" id="cart-backdrop" onclick="closeCart()"></div>
+
+<!-- CART DRAWER -->
+<div id="cart-drawer">
+  <div class="cart-header">
+    <h3>MI CARRITO</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-list">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛍</div>
+      <p>Tu carrito está vacío.<br>Descubre nuestros productos.</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row"><span>Subtotal</span><span id="cart-sub">S/ 0.00</span></div>
+    <div class="cart-total-row"><span>IGV 18%</span><span id="cart-igv">S/ 0.00</span></div>
+    <div class="cart-total-row final"><span>TOTAL</span><span id="cart-total">S/ 0.00</span></div>
+    <div class="cart-actions">
+      <button class="btn-gold" style="text-align:center;font-size:0.75rem;letter-spacing:2px;padding:0.8rem" onclick="sendToERP()">→ Procesar en ERP</button>
+      <button class="btn-outline" style="text-align:center;font-size:0.75rem;letter-spacing:2px;padding:0.8rem" onclick="sendWhatsAppOrder()">💬 Pedir por WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- IMAGE MODAL -->
+<div class="img-modal" id="img-modal">
+  <div class="img-modal-content">
+    <div class="img-modal-title">CAMBIAR IMAGEN</div>
+    <div class="img-modal-drop" onclick="document.getElementById('img-file-input').click()">
+      <p>📷 Arrastra tu foto aquí o haz clic para subir<br><small style="color:#555">JPG, PNG, WEBP · Máx 5MB</small></p>
+    </div>
+    <input type="file" id="img-file-input" accept="image/*" style="display:none" onchange="handleImgFile(event)">
+    <div class="img-modal-url">
+      <input type="text" id="img-url-input" placeholder="O pega una URL de imagen..." oninput="previewUrl(this.value)">
+    </div>
+    <img id="img-preview" src="" style="max-width:100%;max-height:150px;border-radius:6px;display:none;margin:0.5rem auto;display:none;object-fit:cover">
+    <div class="img-modal-btns">
+      <button class="modal-btn cancel" onclick="closeImgModal()">Cancelar</button>
+      <button class="modal-btn apply" onclick="applyImage()">✓ Aplicar</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="prod-modal" id="prod-modal">
+  <div class="prod-modal-card">
+    <img class="prod-modal-img" id="pm-img" src="" alt="">
+    <div class="prod-modal-info">
+      <button class="prod-modal-close" onclick="closeProdModal()">✕</button>
+      <div class="prod-modal-cat" id="pm-cat"></div>
+      <div class="prod-modal-name" id="pm-name"></div>
+      <div class="prod-modal-desc" id="pm-desc"></div>
+      <div class="prod-modal-price" id="pm-price"></div>
+      <div id="pm-sizes-wrap"></div>
+      <div id="pm-colors-wrap" style="margin-bottom:1rem"></div>
+      <button class="btn-gold" style="width:100%;text-align:center;font-size:0.75rem;letter-spacing:2px;margin-top:0.5rem" onclick="addFromModal()">+ AGREGAR AL CARRITO</button>
+      <button class="btn-outline" style="width:100%;text-align:center;font-size:0.75rem;letter-spacing:2px;margin-top:0.5rem" onclick="closeProdModal()">SEGUIR COMPRANDO</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD PRODUCT MODAL -->
+<div class="add-prod-modal" id="add-prod-modal">
+  <div class="add-prod-card">
+    <div class="add-prod-title">AGREGAR PRENDA <button class="close-modal" onclick="closeAddProduct()">✕</button></div>
+    <div class="form-group">
+      <label class="form-label">Nombre del Producto</label>
+      <input class="form-input" id="ap-name" placeholder="Ej: Hoodie Golden Basic" type="text">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Categoría</label>
+        <select class="form-input" id="ap-cat">
+          <option>Polos</option><option>Hoodies</option><option>Joggers</option><option>Casacas</option><option>Conjuntos</option><option>Accesorios</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Precio (S/)</label>
+        <input class="form-input" id="ap-price" type="number" placeholder="89.90">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Stock</label>
+        <input class="form-input" id="ap-stock" type="number" placeholder="50">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Badge (opcional)</label>
+        <input class="form-input" id="ap-badge" placeholder="NUEVO / OFERTA">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Descripción</label>
+      <textarea class="form-input" id="ap-desc" rows="2" placeholder="Descripción breve del producto..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">URL de Imagen</label>
+      <input class="form-input" id="ap-img" placeholder="https://..." type="text">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Tallas (separadas por coma)</label>
+        <input class="form-input" id="ap-sizes" placeholder="XS, S, M, L, XL">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Colores (hex, separados por coma)</label>
+        <input class="form-input" id="ap-colors" placeholder="#000000, #ffffff, #C9A84C">
+      </div>
+    </div>
+    <div style="display:flex;gap:0.75rem;margin-top:0.5rem">
+      <button class="btn-gold" style="flex:1;text-align:center;font-size:0.75rem;letter-spacing:2px" onclick="saveNewProduct()">AGREGAR A TIENDA + ERP</button>
+      <button class="btn-outline" style="flex:1;text-align:center;font-size:0.75rem;letter-spacing:2px" onclick="closeAddProduct()">CANCELAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo"><span>GOLDEN </span>STYLE</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#productos">Catálogo</a></li>
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#spaces">Tienda</a></li>
+    <li><a href="#testimonios">Clientes</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="https://pieroflores620-hub.github.io/flores/" target="_blank" style="color:var(--gold)">ERP ↗</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-cart-btn" onclick="openCart()">CARRITO <span class="cart-count" id="cart-badge">0</span></button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg img-wrap" id="hero-bg-wrap">
+    <div class="img-overlay" onclick="openImgModal('hero-bg','hero-bg-wrap')"><span>📷 CAMBIAR FONDO</span></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow" id="hero-eyebrow" data-edit="true">Trujillo · Ropa Urbana Premium</p>
+    <h1 class="hero-title">
+      <span class="line1" id="hero-line1" data-edit="true">WEAR YOUR</span>
+      <span class="line2" id="hero-line2" data-edit="true">ATTITUDE</span>
+    </h1>
+    <p class="hero-sub" id="hero-sub" data-edit="true">Prendas urbanas de carácter. Diseños auténticos para quienes definen su propio estilo en Trujillo y todo el Perú.</p>
+    <div class="hero-btns">
+      <a href="#productos" class="btn-gold">VER COLECCIÓN</a>
+      <a href="#contacto" class="btn-outline">CONTACTAR</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num" id="stat1" data-edit="true">500+</div><div class="hero-stat-label">Clientes</div></div>
+    <div class="hero-stat"><div class="hero-stat-num" id="stat2" data-edit="true">100%</div><div class="hero-stat-label">Calidad</div></div>
+    <div class="hero-stat"><div class="hero-stat-num" id="stat3" data-edit="true">S/89</div><div class="hero-stat-label">Desde</div></div>
+  </div>
+  <div class="scroll-hint">▼ DESCUBRE</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>GOLDEN STYLE</span><span>NUEVA COLECCIÓN</span><span>ROPA URBANA PREMIUM</span><span>TRUJILLO PERÚ</span><span>WEAR YOUR ATTITUDE</span><span>ESTILO AUTÉNTICO</span>
+    <span>GOLDEN STYLE</span><span>NUEVA COLECCIÓN</span><span>ROPA URBANA PREMIUM</span><span>TRUJILLO PERÚ</span><span>WEAR YOUR ATTITUDE</span><span>ESTILO AUTÉNTICO</span>
+  </div>
+</div>
+
+<!-- SALE BANNER -->
+<div id="sale-banner">
+  <p class="sale-text" id="sale-text" data-edit="true">🔥 <strong>COLECCIÓN INVIERNO 2026</strong> — Hasta 30% de descuento en hoodies y casacas seleccionadas</p>
+  <span class="sale-badge" id="sale-badge" data-edit="true">OFERTA LIMITADA</span>
+</div>
+
+<!-- ERP SALES BAR -->
+<section style="background:var(--black);padding:2rem 2rem">
+  <div class="section-inner">
+    <div id="sales-bar">
+      <div class="sales-live">
+        <div class="live-dot"></div>
+        <span style="font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray)">EN VIVO</span>
+      </div>
+      <div class="sales-sep"></div>
+      <div>
+        <div class="sales-label">VENTAS HOY</div>
+        <div class="sales-num" id="sales-today">S/ 0.00</div>
+        <div class="sales-note">↔ Sincronizado con ERP</div>
+      </div>
+      <div class="sales-sep"></div>
+      <div>
+        <div class="sales-label">TRANSACCIONES</div>
+        <div class="sales-num" id="sales-count">0</div>
+        <div class="sales-note">Última hora</div>
+      </div>
+      <div class="sales-sep"></div>
+      <div>
+        <div class="sales-label">STOCK PRENDAS</div>
+        <div class="sales-num" id="stock-count">—</div>
+        <div class="sales-note">Actualizado en tiempo real</div>
+      </div>
+      <a href="https://pieroflores620-hub.github.io/flores/" target="_blank" class="btn-outline" style="font-size:0.68rem;letter-spacing:2px;padding:0.5rem 1rem;margin-left:auto">ABRIR ERP ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="productos">
+  <div class="section-inner">
+    <div class="products-header">
+      <div>
+        <p class="section-eyebrow">CATÁLOGO</p>
+        <h2 class="section-title">NUESTRA <em>COLECCIÓN</em></h2>
+        <div class="gold-line"></div>
+        <p class="section-sub" id="products-sub" data-edit="true">Prendas diseñadas para expresar tu actitud. Cada pieza es seleccionada bajo los más altos estándares de calidad y diseño urbano.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;align-items:flex-end">
+        <a href="https://pieroflores620-hub.github.io/flores/" target="_blank" class="btn-outline" style="font-size:0.7rem;letter-spacing:2px;padding:0.6rem 1.2rem">VER INVENTARIO ERP ↗</a>
+      </div>
+    </div>
+    <div class="products-filters" id="prod-filters">
+      <button class="filter-btn active" onclick="filterProducts('all',this)">TODOS</button>
+      <button class="filter-btn" onclick="filterProducts('Polos',this)">POLOS</button>
+      <button class="filter-btn" onclick="filterProducts('Hoodies',this)">HOODIES</button>
+      <button class="filter-btn" onclick="filterProducts('Joggers',this)">JOGGERS</button>
+      <button class="filter-btn" onclick="filterProducts('Casacas',this)">CASACAS</button>
+      <button class="filter-btn" onclick="filterProducts('Conjuntos',this)">CONJUNTOS</button>
+      <button class="filter-btn" onclick="filterProducts('Accesorios',this)">ACCESORIOS</button>
+    </div>
+    <div class="products-grid" id="products-grid"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img-stack">
+        <div class="img-wrap" style="width:78%;height:380px;position:absolute;top:0;left:0">
+          <img class="about-img-main" id="about-img1" src="https://images.unsplash.com/photo-1521577352947-9bb58764b69a?w=700&q=80" alt="Golden Style" style="width:100%;height:100%;object-fit:cover">
+          <div class="img-overlay" onclick="openImgModal('about-img1')"><span>📷</span></div>
+        </div>
+        <div class="img-wrap" style="width:55%;height:200px;position:absolute;bottom:0;right:0;border:4px solid var(--black)">
+          <img id="about-img2" src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=500&q=80" alt="" style="width:100%;height:100%;object-fit:cover">
+          <div class="img-overlay" onclick="openImgModal('about-img2')"><span>📷</span></div>
+        </div>
+        <div class="about-year-badge">
+          <span class="year" id="about-year" data-edit="true">2026</span>
+          <span class="label" id="about-year-label" data-edit="true">FUNDACIÓN</span>
+        </div>
+      </div>
+      <div>
+        <p class="section-eyebrow">NUESTRA HISTORIA</p>
+        <h2 class="section-title">AUTENTICIDAD <em>REAL</em></h2>
+        <div class="gold-line"></div>
+        <p id="about-text" data-edit="true" style="color:var(--white-muted);font-size:0.88rem;line-height:1.75;margin-bottom:1.5rem">GOLDEN STYLE nació en Trujillo con una visión clara: democratizar el streetwear premium. Creemos que vestir bien es una forma de expresión y confianza propia. Cada prenda lleva en sí la esencia de quienes somos y lo que queremos proyectar.</p>
+        <p id="about-text2" data-edit="true" style="color:var(--gray);font-size:0.85rem;line-height:1.75;margin-bottom:2rem">Seleccionamos cada diseño con cuidado, priorizando calidad, durabilidad y estilo. Nuestra misión es que cada cliente encuentre en GOLDEN STYLE más que ropa: encuentre su actitud.</p>
+        <div class="about-values">
+          <div class="value-item"><div class="value-icon">👑</div><div class="value-title" data-edit="true">Calidad</div><div class="value-text" data-edit="true">Materiales premium seleccionados con los más altos estándares de la industria.</div></div>
+          <div class="value-item"><div class="value-icon">🎨</div><div class="value-title" data-edit="true">Diseño</div><div class="value-text" data-edit="true">Tendencias urbanas internacionales adaptadas al estilo peruano.</div></div>
+          <div class="value-item"><div class="value-icon">🤝</div><div class="value-title" data-edit="true">Comunidad</div><div class="value-text" data-edit="true">Construimos vínculos reales con nuestra comunidad de clientes.</div></div>
+          <div class="value-item"><div class="value-icon">⚡</div><div class="value-title" data-edit="true">Autenticidad</div><div class="value-text" data-edit="true">Ser fiel a uno mismo es el mayor acto de estilo que existe.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPACES GALLERY -->
+<section id="spaces">
+  <div class="section-inner">
+    <p class="section-eyebrow">NUESTROS ESPACIOS</p>
+    <h2 class="section-title">LA <em>TIENDA</em></h2>
+    <div class="gold-line"></div>
+    <div class="spaces-grid" id="spaces-grid">
+      <div class="space-item"><div class="img-wrap" style="width:100%;height:100%"><img class="space-img" id="space1" src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=900&q=80" alt="Fachada"><div class="img-overlay" onclick="openImgModal('space1')"><span>📷</span></div></div><div class="space-label" data-edit="true">Fachada Principal</div></div>
+      <div class="space-item"><div class="img-wrap" style="width:100%;height:100%"><img class="space-img" id="space2" src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=700&q=80" alt="Zona ventas"><div class="img-overlay" onclick="openImgModal('space2')"><span>📷</span></div></div><div class="space-label" data-edit="true">Zona de Ventas</div></div>
+      <div class="space-item"><div class="img-wrap" style="width:100%;height:100%"><img class="space-img" id="space3" src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=700&q=80" alt="Probadores"><div class="img-overlay" onclick="openImgModal('space3')"><span>📷</span></div></div><div class="space-label" data-edit="true">Probadores</div></div>
+      <div class="space-item"><div class="img-wrap" style="width:100%;height:100%"><img class="space-img" id="space4" src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=600&q=80" alt="Almacen"><div class="img-overlay" onclick="openImgModal('space4')"><span>📷</span></div></div><div class="space-label" data-edit="true">Almacén</div></div>
+      <div class="space-item"><div class="img-wrap" style="width:100%;height:100%"><img class="space-img" id="space5" src="https://images.unsplash.com/photo-1580828343064-fde4fc206bc6?w=600&q=80" alt="Caja"><div class="img-overlay" onclick="openImgModal('space5')"><span>📷</span></div></div><div class="space-label" data-edit="true">Caja / Atención</div></div>
+      <div class="space-item"><div class="img-wrap" style="width:100%;height:100%"><img class="space-img" id="space6" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=80" alt="Coleccion"><div class="img-overlay" onclick="openImgModal('space6')"><span>📷</span></div></div><div class="space-label" data-edit="true">Colección en exhibición</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonios">
+  <div class="section-inner">
+    <p class="section-eyebrow">CLIENTES</p>
+    <h2 class="section-title">LO QUE <em>DICEN</em></h2>
+    <div class="gold-line"></div>
+    <div class="testimonials-grid" id="testimonials-container">
+      <div class="testimonial-card"><div class="stars">★★★★★</div><p class="testimonial-text" data-edit="true">"El hoodie que compré es increíble, la calidad supera lo que esperaba. El diseño es único y recibo muchos cumplidos. Sin duda volvería a comprar."</p><div class="testimonial-author"><div class="author-avatar">KM</div><div><div class="author-name" data-edit="true">Karen Morales</div><div class="author-role" data-edit="true">Cliente frecuente, Trujillo</div></div></div></div>
+      <div class="testimonial-card"><div class="stars">★★★★★</div><p class="testimonial-text" data-edit="true">"Compré el conjunto jogger para entrenar y es simplemente perfecto. Cómodo, estiloso y con la identidad de marca que todos notan. Golden Style tiene algo especial."</p><div class="testimonial-author"><div class="author-avatar">RP</div><div><div class="author-name" data-edit="true">Rodrigo Pérez</div><div class="author-role" data-edit="true">Atleta Amateur, La Libertad</div></div></div></div>
+      <div class="testimonial-card"><div class="stars">★★★★★</div><p class="testimonial-text" data-edit="true">"El servicio es excelente y la ropa llega rápido. Las tallas son exactas y los colores son tal cual se ven en la web. Muy contenta con mi compra."</p><div class="testimonial-author"><div class="author-avatar">LA</div><div><div class="author-name" data-edit="true">Lucía Alcántara</div><div class="author-role" data-edit="true">Diseñadora, Trujillo</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--black-soft)">
+  <div class="section-inner">
+    <p class="section-eyebrow">PREGUNTAS</p>
+    <h2 class="section-title">FRECUENTES <em>FAQ</em></h2>
+    <div class="gold-line"></div>
+    <div class="faq-grid" id="faq-container">
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span data-edit="true">¿Realizan envíos a todo el Perú?</span><span class="faq-arrow">▼</span></div><div class="faq-a" data-edit="true">Sí, hacemos envíos a todo el Perú. El tiempo de entrega varía entre 2 a 5 días hábiles dependiendo de tu ciudad. Para Trujillo el mismo día o al día siguiente.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span data-edit="true">¿Cómo sé qué talla elegir?</span><span class="faq-arrow">▼</span></div><div class="faq-a" data-edit="true">Cada producto incluye una guía de tallas detallada. Si tienes dudas, escríbenos por WhatsApp y te asesoramos personalmente para que encuentres la talla perfecta.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span data-edit="true">¿Puedo cambiar o devolver mi prenda?</span><span class="faq-arrow">▼</span></div><div class="faq-a" data-edit="true">Aceptamos cambios dentro de los 15 días posteriores a la compra, siempre que la prenda esté en perfecto estado con su etiqueta original. Contáctanos y lo gestionamos.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span data-edit="true">¿Qué métodos de pago aceptan?</span><span class="faq-arrow">▼</span></div><div class="faq-a" data-edit="true">Aceptamos efectivo, tarjetas de crédito/débito, Yape, Plin y transferencias bancarias. En tienda también puedes pagar contra entrega.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contacto">
+  <div class="section-inner">
+    <p class="section-eyebrow">CONTACTO</p>
+    <h2 class="section-title">ESTAMOS EN <em>TRUJILLO</em></h2>
+    <div class="gold-line"></div>
+    <div class="contact-grid" style="margin-top:3rem">
+      <div>
+        <div class="contact-info-item"><div class="contact-icon">📍</div><div><div class="contact-info-label">Dirección</div><div class="contact-info-value" id="contact-addr" data-edit="true">Trujillo, La Libertad, Perú<br>Centro Comercial, Local disponible</div></div></div>
+        <div class="contact-info-item"><div class="contact-icon">⏰</div><div><div class="contact-info-label">Horarios</div><div class="contact-info-value" id="contact-hours" data-edit="true">Lun–Sáb: 10am – 8pm<br>Dom: 11am – 6pm</div></div></div>
+        <div class="contact-info-item"><div class="contact-icon">💬</div><div><div class="contact-info-label">WhatsApp</div><div class="contact-info-value" id="contact-wa" data-edit="true">+51 944 000 000</div></div></div>
+        <div class="contact-info-item"><div class="contact-icon">📧</div><div><div class="contact-info-label">Email</div><div class="contact-info-value" id="contact-email" data-edit="true">hola@goldenstyle.pe</div></div></div>
+        <div class="contact-social">
+          <a href="#" class="social-btn">📸</a>
+          <a href="#" class="social-btn">👤</a>
+          <a href="#" class="social-btn">🎵</a>
+          <a href="#" class="social-btn">▶</a>
+        </div>
+        <div style="margin-top:2rem;border-radius:8px;overflow:hidden;border:1px solid var(--black-border)">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3979.8!2d-79.0291!3d-8.1115!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91ad3de55e6c0219%3A0x1aa53e43d1bafdba!2sTrujillo%2C+Per%C3%BA!5e0!3m2!1ses!2spe!4v1" width="100%" height="220" frameborder="0" style="display:block;filter:invert(0.9) hue-rotate(180deg)" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:3px;color:var(--gold);margin-bottom:1.5rem">ENVÍANOS UN MENSAJE</h3>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="cf-name" type="text" placeholder="Tu nombre"></div>
+          <div class="form-group"><label class="form-label">Teléfono</label><input class="form-input" id="cf-phone" type="text" placeholder="+51 999 000 000"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="cf-email" type="email" placeholder="correo@ejemplo.com"></div>
+        <div class="form-group">
+          <label class="form-label">Asunto</label>
+          <select class="form-input" id="cf-subject">
+            <option>Consulta de producto</option><option>Seguimiento de pedido</option><option>Cambio o devolución</option><option>Convenio empresarial</option><option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Mensaje</label><textarea class="form-input" id="cf-message" rows="4" placeholder="Escribe tu mensaje aquí..."></textarea></div>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+          <button class="btn-gold" style="flex:1;text-align:center;font-size:0.75rem;letter-spacing:2px" onclick="sendContact()">ENVIAR MENSAJE</button>
+          <button class="btn-outline" style="flex:1;text-align:center;font-size:0.75rem;letter-spacing:2px" onclick="sendWhatsAppContact()">💬 VÍA WHATSAPP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="section-inner" style="position:relative;z-index:1">
+    <p class="section-eyebrow" style="text-align:center">EMPIEZA HOY</p>
+    <h2 class="cta-title">TU ESTILO<br>TE <em>ESPERA</em></h2>
+    <p class="cta-sub" id="cta-sub" data-edit="true">Únete a la comunidad Golden Style. Descubre prendas que hablan por ti y define tu actitud con cada outfit.</p>
+    <div class="cta-btns">
+      <a href="#productos" class="btn-gold">VER COLECCIÓN COMPLETA</a>
+      <button class="btn-outline" onclick="openWhatsApp()">💬 CONTACTAR POR WHATSAPP</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">GOLDEN STYLE</span>
+      <p id="footer-text" data-edit="true">Ropa urbana premium para quienes viven con actitud. Diseños auténticos, calidad garantizada. Trujillo, La Libertad, Perú.</p>
+      <div style="margin-top:1.5rem;display:flex;gap:0.75rem">
+        <a href="#" class="social-btn">📸</a><a href="#" class="social-btn">👤</a><a href="#" class="social-btn">🎵</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Catálogo</h4>
+      <ul>
+        <li><a href="#productos">Polos</a></li>
+        <li><a href="#productos">Hoodies</a></li>
+        <li><a href="#productos">Joggers</a></li>
+        <li><a href="#productos">Casacas</a></li>
+        <li><a href="#productos">Conjuntos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#about">Nosotros</a></li>
+        <li><a href="#spaces">Tienda</a></li>
+        <li><a href="#testimonios">Clientes</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Sistema</h4>
+      <ul>
+        <li><a href="https://pieroflores620-hub.github.io/flores/" target="_blank">ERP Golden Style ↗</a></li>
+        <li><a href="#" onclick="toggleEdit();return false">Panel Editor</a></li>
+        <li><a href="#" onclick="exportHTML();return false">Exportar HTML</a></li>
+        <li><a href="#" onclick="exportProducts();return false">Exportar Productos</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 <span>GOLDEN STYLE</span> — Trujillo, La Libertad, Perú · Todos los derechos reservados</p>
+    <a href="https://pieroflores620-hub.github.io/flores/" target="_blank" class="footer-erp-link">⚙ ACCEDER AL ERP →</a>
+  </div>
+</footer>
+
+<!-- NOTIFY -->
+<div class="notify" id="notify"></div>
+
+<script>
+const ERP_URL = 'https://pieroflores620-hub.github.io/flores/';
+const WA_NUM = '51944000000';
+
+// ---- PRODUCTOS DATA ----
+let products = [
+  {id:1,name:'Hoodie Golden Logo',cat:'Hoodies',desc:'Hoodie premium con logo bordado. Tela gruesa 380g, interior felpa. Cierre YKK.',price:149.90,oldPrice:189.90,img:'https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=600&q=80',badge:'NUEVO',sizes:['S','M','L','XL'],colors:['#1a1a1a','#C9A84C','#2c2c2c'],stock:35},
+  {id:2,name:'Jogger Urban Fit',cat:'Joggers',desc:'Jogger con corte slim, bolsillos profundos. Tela algodón elastizado anti-pilling.',price:99.90,oldPrice:null,img:'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=600&q=80',badge:null,sizes:['XS','S','M','L','XL'],colors:['#0d0d0d','#3c3c3c','#8B6914'],stock:48},
+  {id:3,name:'Polo Oversize Basic',cat:'Polos',desc:'Polo oversize con cuello redondo. 100% algodón combed 200g. Corte relajado moderno.',price:79.90,oldPrice:99.90,img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80',badge:'OFERTA',sizes:['S','M','L','XL','XXL'],colors:['#FFFFFF','#0d0d0d','#C9A84C'],stock:62},
+  {id:4,name:'Casaca Bomber GS',cat:'Casacas',desc:'Casaca bomber con ribetes en contraste. Forro satinado interior. Estilo urbano premium.',price:229.90,oldPrice:null,img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80',badge:'PREMIUM',sizes:['S','M','L','XL'],colors:['#1a1a1a','#2c1a0a'],stock:20},
+  {id:5,name:'Conjunto Tracksuit',cat:'Conjuntos',desc:'Set completo jogger + hoodie a juego. Tela premium anti-pilling. Disponible en varios colores.',price:269.90,oldPrice:329.90,img:'https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=600&q=80',badge:'BEST SELLER',sizes:['S','M','L','XL'],colors:['#1a1a1a','#C9A84C'],stock:18},
+  {id:6,name:'Gorra Dad Hat GS',cat:'Accesorios',desc:'Gorra Dad Hat con bordado dorado GOLDEN STYLE. Ajuste de metal. Tela 100% algodón.',price:59.90,oldPrice:null,img:'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600&q=80',badge:null,sizes:['U'],colors:['#1a1a1a','#2c2c2c','#C9A84C'],stock:55}
+];
+let cart = [];
+let editMode = false;
+let currentImgTarget = null;
+let currentModalProduct = null;
+
+// ---- RENDER PRODUCTS ----
+function renderProducts(filter='all'){
+  const grid = document.getElementById('products-grid');
+  const filtered = filter==='all' ? products : products.filter(p=>p.cat===filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card" data-id="${p.id}">
+      <div class="img-wrap" style="position:relative">
+        <img class="product-img" src="${p.img}" alt="${p.name}" loading="lazy">
+        ${p.badge?`<span class="product-badge ${p.badge==='OFERTA'?'sale':''}">${p.badge}</span>`:''}
+        <button class="product-wish" onclick="event.stopPropagation();toggleWish(this)" title="Lista de deseos">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">${p.cat}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-colors">
+          ${p.colors.map((c,i)=>`<div class="color-dot ${i===0?'active':''}" style="background:${c}" onclick="event.stopPropagation()" title="${c}"></div>`).join('')}
+        </div>
+        <div class="product-sizes">
+          ${p.sizes.map((s,i)=>`<span class="size-tag ${i===0?'active':''}" onclick="event.stopPropagation();selectSize(this)">${s}</span>`).join('')}
+        </div>
+        ${p.stock<10?`<div class="product-stock-low">⚠ Solo ${p.stock} disponibles</div>`:''}
+        <div class="product-pricing">
+          <span class="product-price">S/ ${p.price.toFixed(2)}</span>
+          ${p.oldPrice?`<span class="product-old-price">S/ ${p.oldPrice.toFixed(2)}</span><span class="product-discount">-${Math.round((1-p.price/p.oldPrice)*100)}%</span>`:''}
+        </div>
+        <button class="product-add" onclick="event.stopPropagation();addToCart(${p.id})">AGREGAR AL CARRITO</button>
+      </div>
+    </div>
+  `).join('');
+  grid.querySelectorAll('.product-card').forEach(card=>{
+    card.addEventListener('click',()=>{
+      const pid = parseInt(card.dataset.id);
+      openProdModal(products.find(p=>p.id===pid));
+    });
+  });
+  document.getElementById('stock-count').textContent = products.reduce((a,p)=>a+p.stock,0);
+}
+
+function filterProducts(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+function selectSize(el){
+  const parent = el.closest('.product-info');
+  parent.querySelectorAll('.size-tag').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function toggleWish(btn){
+  btn.classList.toggle('active');
+  btn.textContent = btn.classList.contains('active') ? '♥' : '♡';
+  showNotify(btn.classList.contains('active') ? '♥ Agregado a lista de deseos' : 'Eliminado de lista de deseos','success');
+}
+
+// ---- CART ----
+function addToCart(pid){
+  const prod = products.find(p=>p.id===pid);
+  if(!prod) return;
+  const existing = cart.find(c=>c.id===pid);
+  if(existing){existing.qty++;} else {cart.push({...prod,qty:1});}
+  updateCartBadge();
+  renderCart();
+  openCart();
+  showNotify(`✓ ${prod.name} agregado al carrito`,'success');
+}
+
+function addFromModal(){
+  if(currentModalProduct) addToCart(currentModalProduct.id);
+  closeProdModal();
+}
+
+function removeFromCart(idx){
+  cart.splice(idx,1);
+  updateCartBadge();
+  renderCart();
+}
+
+function changeQty(idx,delta){
+  cart[idx].qty = Math.max(1,cart[idx].qty+delta);
+  renderCart();
+  updateCartBadge();
+}
+
+function updateCartBadge(){
+  const total = cart.reduce((a,c)=>a+c.qty,0);
+  document.getElementById('cart-badge').textContent=total;
+}
+
+function renderCart(){
+  const list = document.getElementById('cart-items-list');
+  if(cart.length===0){
+    list.innerHTML=`<div class="cart-empty"><div class="cart-empty-icon">🛍</div><p>Tu carrito está vacío.<br>Descubre nuestra colección.</p></div>`;
+    document.getElementById('cart-sub').textContent='S/ 0.00';
+    document.getElementById('cart-igv').textContent='S/ 0.00';
+    document.getElementById('cart-total').textContent='S/ 0.00';
+    return;
+  }
+  list.innerHTML = cart.map((item,i)=>`
+    <div class="cart-item">
+      <img class="cart-item-img" src="${item.img}" alt="${item.name}">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-sub">${item.cat}</div>
+        <div class="cart-item-price">S/ ${item.price.toFixed(2)}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${i},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i},1)">+</button>
+          <button class="cart-remove" onclick="removeFromCart(${i})">✕ Eliminar</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  const sub = cart.reduce((a,c)=>a+(c.price*c.qty),0);
+  const igv = sub*0.18;
+  const total = sub+igv;
+  document.getElementById('cart-sub').textContent=`S/ ${sub.toFixed(2)}`;
+  document.getElementById('cart-igv').textContent=`S/ ${igv.toFixed(2)}`;
+  document.getElementById('cart-total').textContent=`S/ ${total.toFixed(2)}`;
+}
+
+function openCart(){
+  document.getElementById('cart-drawer').classList.add('open');
+  document.getElementById('cart-backdrop').classList.add('open');
+}
+
+function closeCart(){
+  document.getElementById('cart-drawer').classList.remove('open');
+  document.getElementById('cart-backdrop').classList.remove('open');
+}
+
+function sendToERP(){
+  if(cart.length===0){showNotify('El carrito está vacío','error');return;}
+  const orderData={
+    origin:'landing_goldenstyle',
+    timestamp:new Date().toISOString(),
+    items:cart.map(c=>({id:c.id,name:c.name,qty:c.qty,price:c.price,total:c.price*c.qty})),
+    subtotal:cart.reduce((a,c)=>a+c.price*c.qty,0)
+  };
+  localStorage.setItem('gs_pending_order',JSON.stringify(orderData));
+  showNotify('✓ Orden enviada al ERP. Redirigiendo...','success');
+  setTimeout(()=>{ window.open(ERP_URL+'?order='+encodeURIComponent(JSON.stringify(orderData)),'_blank'); },900);
+}
+
+function sendWhatsAppOrder(){
+  if(cart.length===0){showNotify('El carrito está vacío','error');return;}
+  const items=cart.map(c=>`• ${c.name} x${c.qty} = S/ ${(c.price*c.qty).toFixed(2)}`).join('%0A');
+  const total=cart.reduce((a,c)=>a+c.price*c.qty,0);
+  const msg=`*PEDIDO GOLDEN STYLE*%0A%0A${items}%0A%0A*TOTAL: S/ ${total.toFixed(2)}*%0A%0ADeseo confirmar mi pedido.`;
+  window.open(`https://wa.me/${WA_NUM}?text=${msg}`,'_blank');
+}
+
+// ---- PRODUCT MODAL ----
+function openProdModal(prod){
+  currentModalProduct=prod;
+  document.getElementById('pm-img').src=prod.img;
+  document.getElementById('pm-cat').textContent=prod.cat;
+  document.getElementById('pm-name').textContent=prod.name;
+  document.getElementById('pm-desc').textContent=prod.desc;
+  document.getElementById('pm-price').textContent=`S/ ${prod.price.toFixed(2)}`;
+  document.getElementById('pm-sizes-wrap').innerHTML=`<div class="form-label" style="margin-bottom:0.4rem">TALLA</div><div class="product-sizes">${prod.sizes.map((s,i)=>`<span class="size-tag ${i===0?'active':''}" onclick="selectSize(this)">${s}</span>`).join('')}</div>`;
+  document.getElementById('pm-colors-wrap').innerHTML=`<div class="form-label" style="margin-bottom:0.4rem">COLOR</div><div class="product-colors">${prod.colors.map((c,i)=>`<div class="color-dot ${i===0?'active':''}" style="background:${c}" title="${c}" onclick="event.target.parentElement.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('active'));event.target.classList.add('active')"></div>`).join('')}</div>`;
+  document.getElementById('prod-modal').classList.add('open');
+}
+
+function closeProdModal(){
+  document.getElementById('prod-modal').classList.remove('open');
+  currentModalProduct=null;
+}
+
+// ---- EDIT MODE ----
+function toggleEdit(){
+  editMode=!editMode;
+  document.getElementById('edit-toolbar').classList.toggle('active',editMode);
+  document.getElementById('edit-mode-indicator').classList.toggle('active',editMode);
+  document.querySelectorAll('[data-edit="true"]').forEach(el=>{
+    el.contentEditable=editMode?'true':'false';
+  });
+  showNotify(editMode?'✏ Modo edición activado — haz clic en textos para editar':'Modo edición desactivado');
+}
+
+function execCmd(cmd){document.execCommand(cmd);}
+
+function saveAll(){
+  showNotify('💾 Cambios guardados localmente','success');
+}
+
+function exportHTML(){
+  const blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='golden-style-landing.html';
+  a.click();
+  showNotify('⬇ HTML exportado','success');
+}
+
+function exportProducts(){
+  const rows=[['ID','Nombre','Categoría','Precio','Precio Anterior','Stock','Tallas','Colores']];
+  products.forEach(p=>rows.push([p.id,p.name,p.cat,p.price,p.oldPrice||'',p.stock,p.sizes.join('|'),p.colors.join('|')]));
+  const csv=rows.map(r=>r.map(v=>`"${v}"`).join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='golden-style-productos.csv';
+  a.click();
+  showNotify('📊 Productos exportados (CSV)','success');
+}
+
+// ---- ADD PRODUCT ----
+function openAddProduct(){
+  document.getElementById('add-prod-modal').classList.add('open');
+}
+
+function closeAddProduct(){
+  document.getElementById('add-prod-modal').classList.remove('open');
+}
+
+function saveNewProduct(){
+  const name=document.getElementById('ap-name').value.trim();
+  const cat=document.getElementById('ap-cat').value;
+  const price=parseFloat(document.getElementById('ap-price').value)||89.90;
+  const stock=parseInt(document.getElementById('ap-stock').value)||30;
+  const badge=document.getElementById('ap-badge').value.trim()||null;
+  const desc=document.getElementById('ap-desc').value.trim()||'Prenda Golden Style de alta calidad.';
+  const img=document.getElementById('ap-img').value.trim()||'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80';
+  const sizes=document.getElementById('ap-sizes').value.split(',').map(s=>s.trim()).filter(Boolean);
+  const colors=document.getElementById('ap-colors').value.split(',').map(s=>s.trim()).filter(Boolean);
+  if(!name){showNotify('Escribe el nombre del producto','error');return;}
+  const newProd={
+    id:Date.now(),name,cat,desc,price,oldPrice:null,img,badge,
+    sizes:sizes.length?sizes:['S','M','L','XL'],
+    colors:colors.length?colors:['#1a1a1a'],
+    stock
+  };
+  products.push(newProd);
+  renderProducts('all');
+  closeAddProduct();
+  const erpPayload={action:'add_product',product:newProd,timestamp:new Date().toISOString()};
+  localStorage.setItem('gs_new_product_'+newProd.id,JSON.stringify(erpPayload));
+  showNotify(`✓ "${name}" agregado a la tienda y sincronizado con ERP`,'success');
+  ['ap-name','ap-price','ap-stock','ap-badge','ap-desc','ap-img','ap-sizes','ap-colors'].forEach(id=>{document.getElementById(id).value='';});
+}
+
+// ---- IMG MODAL ----
+function openImgModal(targetId, wrapId){
+  currentImgTarget={targetId,wrapId};
+  document.getElementById('img-url-input').value='';
+  document.getElementById('img-preview').style.display='none';
+  document.getElementById('img-modal').classList.add('open');
+}
+
+function closeImgModal(){
+  document.getElementById('img-modal').classList.remove('open');
+  currentImgTarget=null;
+}
+
+function previewUrl(url){
+  const preview=document.getElementById('img-preview');
+  if(url.startsWith('http')){preview.src=url;preview.style.display='block';}
+  else{preview.style.display='none';}
+}
+
+function handleImgFile(e){
+  const file=e.target.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const preview=document.getElementById('img-preview');
+    preview.src=ev.target.result;
+    preview.style.display='block';
+    document.getElementById('img-url-input').value=ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function applyImage(){
+  const url=document.getElementById('img-url-input').value.trim();
+  if(!url){showNotify('Ingresa una URL o sube una imagen','error');return;}
+  if(!currentImgTarget) return;
+  const el=document.getElementById(currentImgTarget.targetId);
+  if(el){
+    if(el.tagName==='IMG'){el.src=url;}
+    else{el.style.backgroundImage=`url('${url}')`;el.style.backgroundSize='cover';el.style.backgroundPosition='center';}
+  }
+  closeImgModal();
+  showNotify('✓ Imagen actualizada','success');
+}
+
+// ---- TESTIMONIAL / FAQ ----
+function addTestimonial(){
+  const container=document.getElementById('testimonials-container');
+  const initials=prompt('Iniciales del cliente (ej: AB):','AB')||'GS';
+  const name=prompt('Nombre:','Cliente Golden Style')||'Cliente';
+  const role=prompt('Rol/Ciudad:','Trujillo')||'Trujillo';
+  const text=prompt('Testimonio:','Excelente calidad y atención. 100% recomendado.')||'Excelente.';
+  const card=document.createElement('div');
+  card.className='testimonial-card';
+  card.innerHTML=`<div class="stars">★★★★★</div><p class="testimonial-text" ${editMode?'contenteditable="true"':''}>"${text}"</p><div class="testimonial-author"><div class="author-avatar">${initials.substring(0,2).toUpperCase()}</div><div><div class="author-name" ${editMode?'contenteditable="true"':''}>${name}</div><div class="author-role" ${editMode?'contenteditable="true"':''}>${role}</div></div></div>`;
+  container.appendChild(card);
+  showNotify('✓ Testimonio agregado','success');
+}
+
+function addFaq(){
+  const container=document.getElementById('faq-container');
+  const q=prompt('Pregunta:','¿Cómo puedo hacer mi pedido?')||'Pregunta';
+  const a=prompt('Respuesta:','Puedes hacer tu pedido directamente desde la tienda online o por WhatsApp.')||'Respuesta.';
+  const item=document.createElement('div');
+  item.className='faq-item';
+  item.onclick=()=>toggleFaq(item);
+  item.innerHTML=`<div class="faq-q"><span ${editMode?'contenteditable="true"':''}>${q}</span><span class="faq-arrow">▼</span></div><div class="faq-a" ${editMode?'contenteditable="true"':''}>${a}</div>`;
+  container.appendChild(item);
+  showNotify('✓ FAQ agregada','success');
+}
+
+function toggleFaq(el){
+  el.classList.toggle('open');
+}
+
+// ---- UTILS ----
+function showNotify(msg,type=''){
+  const n=document.getElementById('notify');
+  n.innerHTML=`<span class="notify-icon">${type==='success'?'✓':type==='error'?'✕':'ℹ'}</span>${msg}`;
+  n.className=`notify show ${type}`;
+  clearTimeout(n._t);
+  n._t=setTimeout(()=>n.classList.remove('show'),3200);
+}
+
+function openWhatsApp(){
+  window.open(`https://wa.me/${WA_NUM}?text=Hola+Golden+Style%2C+quisiera+informaci%C3%B3n+sobre+sus+productos.`,'_blank');
+}
+
+function sendContact(){
+  const name=document.getElementById('cf-name').value.trim();
+  const email=document.getElementById('cf-email').value.trim();
+  const msg=document.getElementById('cf-message').value.trim();
+  if(!name||!msg){showNotify('Completa nombre y mensaje','error');return;}
+  showNotify(`✓ Mensaje enviado. Te contactaremos pronto, ${name}.`,'success');
+  ['cf-name','cf-phone','cf-email','cf-message'].forEach(id=>{document.getElementById(id).value='';});
+}
+
+function sendWhatsAppContact(){
+  const name=document.getElementById('cf-name').value||'';
+  const msg=document.getElementById('cf-message').value||'';
+  const subj=document.getElementById('cf-subject').value||'';
+  window.open(`https://wa.me/${WA_NUM}?text=Hola+Golden+Style%0A*Nombre:* ${encodeURIComponent(name)}%0A*Asunto:* ${encodeURIComponent(subj)}%0A*Mensaje:* ${encodeURIComponent(msg)}`,'_blank');
+}
+
+// ---- NAV ----
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+});
+
+function toggleMenu(){
+  document.getElementById('nav-links').classList.toggle('open');
+}
+
+// ---- ERP SYNC (simulate reading ERP data via localStorage) ----
+function syncWithERP(){
+  const erpSales=localStorage.getItem('gs_erp_sales_today');
+  const erpTx=localStorage.getItem('gs_erp_tx_count');
+  if(erpSales) document.getElementById('sales-today').textContent=`S/ ${parseFloat(erpSales).toFixed(2)}`;
+  if(erpTx) document.getElementById('sales-count').textContent=erpTx;
+  const erpProducts=localStorage.getItem('gs_erp_products');
+  if(erpProducts){
+    try{
+      const erp=JSON.parse(erpProducts);
+      if(Array.isArray(erp)&&erp.length>0){
+        erp.forEach(ep=>{
+          const existing=products.find(p=>p.id===ep.id||p.name===ep.name);
+          if(!existing&&ep.name){
+            products.push({
+              id:ep.id||Date.now()+Math.random(),
+              name:ep.name,cat:ep.cat||ep.categoria||'Polos',
+              desc:ep.desc||ep.descripcion||'Prenda Golden Style.',
+              price:parseFloat(ep.price||ep.precioVenta||89.90),
+              oldPrice:null,
+              img:ep.img||ep.imagen||'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80',
+              badge:null,
+              sizes:(ep.sizes||ep.tallas||['S','M','L','XL']),
+              colors:(ep.colors||ep.colores||['#1a1a1a']),
+              stock:parseInt(ep.stock||30)
+            });
+          }
+        });
+        renderProducts('all');
+      }
+    }catch(e){}
+  }
+}
+
+// ---- INIT ----
+document.addEventListener('DOMContentLoaded',()=>{
+  renderProducts('all');
+  syncWithERP();
+  setInterval(syncWithERP,30000);
+  document.getElementById('img-modal').addEventListener('click',function(e){if(e.target===this)closeImgModal();});
+  document.getElementById('prod-modal').addEventListener('click',function(e){if(e.target===this)closeProdModal();});
+  document.getElementById('add-prod-modal').addEventListener('click',function(e){if(e.target===this)closeAddProduct();});
+});
+</script>
+</body>
+</html>
